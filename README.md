@@ -67,4 +67,4 @@ Partly inspired by [codex-code-rot-cleaner](https://github.com/Kappaemme-git/cod
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [`LICENSE`](https://github.com/matsuro-hadouken/a3mc-debloat/blob/main/LICENSE).
