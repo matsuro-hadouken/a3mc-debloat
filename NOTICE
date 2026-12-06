@@ -1,0 +1,31 @@
+a3mc-debloat
+
+This plugin is a merge of ideas from several open-source projects, adapted
+for the author's own Rust workflow. Its files were written from scratch. The
+projects below shaped its procedures, pattern names, and word lists, and are
+credited here with thanks. Each is distributed under the MIT License.
+
+codex-code-rot-cleaner
+  https://github.com/Kappaemme-git/codex-code-rot-cleaner
+  Copyright (c) 2026 Francesco Mistero
+  Used for: the report, prove, apply-approved workflow; candidate states;
+  the list of dead-code false positives.
+
+ub-mode
+  https://github.com/unclebob/ub-mode
+  Copyright (c) 2026 Robert C. Martin
+  Used for: pin behavior before restructuring; the test-validity rule;
+  smallest edit; remove before adding.
+
+avoid-ai-writing
+  https://github.com/conorbronsdon/avoid-ai-writing
+  Copyright (c) 2026 Conor Bronsdon
+  Used for: check and rewrite modes; the editing contract; the pattern
+  catalog and word tiers of the prose command.
+
+anti-slop
+  https://github.com/miqdadbadjuber/anti-slop
+  Copyright (c) 2026 Miqdad Badjuber
+  Used for: code-comment patterns; the list of what not to flag.
+
+The MIT License text is in the LICENSE file of this repository.

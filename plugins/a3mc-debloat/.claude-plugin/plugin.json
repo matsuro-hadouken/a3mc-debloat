@@ -1,0 +1,9 @@
+{
+  "name": "a3mc-debloat",
+  "version": "0.1.0",
+  "description": "Find and remove what a Rust project does not need, with every removal gated by the build and tests; plus rules that keep bloat from being written.",
+  "author": {
+    "name": "Matsuro Hadouken"
+  },
+  "license": "MIT"
+}

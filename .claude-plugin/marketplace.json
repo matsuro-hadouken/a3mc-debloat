@@ -1,0 +1,14 @@
+{
+  "name": "a3mc",
+  "description": "A3MC plugins for Claude Code.",
+  "owner": {
+    "name": "Matsuro Hadouken"
+  },
+  "plugins": [
+    {
+      "name": "a3mc-debloat",
+      "source": "./plugins/a3mc-debloat",
+      "description": "Rust debloat: audit, gated apply, prose check, and prevention rules."
+    }
+  ]
+}
