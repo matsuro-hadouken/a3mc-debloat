@@ -63,7 +63,7 @@ In Rust projects the plugin loads a short set of rules at session start: no unre
 
 ## Credits
 
-Written from scratch, partly inspired by [codex-code-rot-cleaner](https://github.com/Kappaemme-git/codex-code-rot-cleaner), [ub-mode](https://github.com/unclebob/ub-mode), [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing), and [anti-slop](https://github.com/miqdadbadjuber/anti-slop). Details in `NOTICE`.
+Partly inspired by [codex-code-rot-cleaner](https://github.com/Kappaemme-git/codex-code-rot-cleaner), [ub-mode](https://github.com/unclebob/ub-mode), [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing), and [anti-slop](https://github.com/miqdadbadjuber/anti-slop). Details in [`NOTICE`](https://github.com/matsuro-hadouken/a3mc-debloat/blob/main/NOTICE).
 
 ## License
 
