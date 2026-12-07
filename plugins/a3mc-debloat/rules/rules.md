@@ -45,6 +45,27 @@ Each of these needs a current, named second user. Without one it is refused in r
 - One line per comment; two when the second carries a second fact.
 - A `TODO` names a task and the condition that triggers it. Otherwise omit it.
 
+## Writing
+
+Applies to README and other docs, comments, commit messages, error and log messages, CLI help, and replies. The register is an engineering reference: facts for a reader who will act on them. There is no audience to win over.
+
+- State facts: what it does, how to use it, what it requires, what it does not do. Present tense, the actor named.
+- A claim about speed, size, safety, or reliability carries its number, comparison, or mechanism, or is left out.
+- No subjective qualifiers: proper, properly, clean, robust, solid, elegant, beautiful, nice, neat, good, better, best, great, simple, easy, straightforward, modern, smart, seamless, intuitive, comprehensive.
+- No marketing: powerful, flexible, scalable, performant, lightweight, blazing fast, enterprise-ready, production-grade, production-ready, industry-standard, battle-tested, best-in-class, cutting-edge, state-of-the-art, feature-rich, user-friendly, out of the box, best practice, golden rule.
+- No filler: simply, just, easily, obviously, clearly, of course, basically, essentially, actually, really, very, quite, extremely, highly, "it is worth noting", "note that", "in order to", "as you can see".
+- No inflated vocabulary: leverage, utilize, harness, delve, facilitate, streamline, empower, showcase, foster, crucial, vital, pivotal. Write "use", "let", "show", or the specific verb.
+- No unobservable manner: "handles errors gracefully", "properly validates", "correctly manages". State what happens: the return value, the error, the limit.
+- No indirection: "is designed to", "aims to", "allows you to", "serves as", "is responsible for". Write the verb: "parses", "is", "has".
+- No staging: no sentence that announces what comes next, no closing summary, no "not X but Y", no rhetorical question, no three adjectives in a row, no trailing "-ing" clause that claims a benefit (", ensuring reliability").
+- No figure of speech: "under the hood", "heavy lifting", "deep dive", "journey", "landscape". No intent given to code ("the module wants", "strives to").
+- No address to the reader's mood: no greeting, "welcome", "feel free", "happy coding", exclamation mark, apology, or enthusiasm.
+- One term per concept. Do not vary a name for style. An identifier carries no praise or history: no `improved_`, `new_`, `simple_`, `_v2`.
+- No emoji, no bold for emphasis, no bold lead-in on list items, no heading over a single sentence. Headings in sentence case. ASCII punctuation: no em dash, curly quote, ellipsis character, or arrow, except a symbol the project's rules permit.
+- A README opens with what the project is, then install, use, requirements, limits. No tagline, badge wall, "Why" section, adjective feature list, or empty Roadmap, Contributing, or FAQ section.
+- An error or log message states what failed and the value involved. No "Oops", no "successfully".
+- The shortest text that carries the facts. If a sentence can go without losing a fact, it goes. Dry is correct.
+
 ## Tests
 
 - A test fails when the behavior in its name breaks. A test that would pass if the function under test returned a default value is deleted.
@@ -67,6 +88,8 @@ Each of these needs a current, named second user. Without one it is refused in r
 
 - State what changed, which command verified it and its result, and what is left. Stop there.
 - No restatement of the request, no line-by-line recap of the diff, no list of optional follow-ups, no praise of the code or the question.
+- No opener and no closer. The first sentence is the result; the reply ends when the facts end. No "You're absolutely right", "Great question", "Certainly", "I hope this helps", "Let me know if".
+- "Works", "fixed", "done", and "verified" are used only for what a command in this turn showed. Anything else is reported as not verified.
 
 ## Before ending a turn
 
@@ -74,4 +97,4 @@ Each of these needs a current, named second user. Without one it is refused in r
 2. Each new `pub` item, trait, generic, option, and file has a caller that exists now.
 3. Nothing added in this turn is unused at the end of it, and no debug output (`dbg!`, ad hoc `println!` / `eprintln!`) remains.
 
-Existing bloat is handled by `/a3mc-debloat:audit` (report), `/a3mc-debloat:apply` (gated removal), and `/a3mc-debloat:prose` (comments and prose).
+Existing bloat is handled by `/a3mc-debloat:audit` (report), `/a3mc-debloat:apply` (gated removal), and `/a3mc-debloat:prose` (comments, README, docs, commit messages).

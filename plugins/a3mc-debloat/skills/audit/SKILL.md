@@ -42,4 +42,5 @@ When the sub-agent returns:
 - Persist the report: write everything after the `REPORT PATH:` line, unchanged, to that path with the Write tool. If the path exists, append `-2`, `-3` to the folder name.
 - Relay the Status line, the Summary table, and the Candidate Pack verbatim. Do not paste the full report.
 - Relay every `DECIDE` question and ask the user to answer. Answers are passed to `/a3mc-debloat:apply` as `ID: <decision>`.
+- The audit covers comments and stale documentation, not the wording of README and other docs. Say so in one line and name the command for that: `/a3mc-debloat:prose check docs`.
 - Suggest the next step: `/a3mc-debloat:apply <report path>` for all `REMOVE` candidates, `/a3mc-debloat:apply <report path> <ID,ID>` for a subset, `/a3mc-debloat:apply <report path> simplify` to include `SIMPLIFY`. For a first run on a project, suggest the IDs of batch 1 only.

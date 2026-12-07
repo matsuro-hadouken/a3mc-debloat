@@ -12,7 +12,7 @@ Severity: **A** makes the text wrong or exposes how it was produced; fix always.
 
 **A3. Change narration.** Comments or docs that describe an edit instead of the present state: "now uses", "no longer", "was updated to", "previously", "new:", "fixed", "refactored to", "as requested", "this replaces the old". Fix: state what the code does now, using what the source already says; delete what is only history. Not a finding in changelogs, release notes, migration guides, decision records, and commit messages.
 
-**A4. Unsupported claims.** "Experts recommend", "widely used", "industry standard", "studies show" with no source; a performance or reliability claim with no number. Fix: name the source or the number when the document has it; otherwise report the gap and, where the sentence carries nothing else, delete it.
+**A4. Unsupported claims.** "Experts recommend", "widely used", "industry standard", "studies show" with no source; a performance or reliability claim with no number; a claim that something works, is tested, or is complete ("fully tested", "handles all edge cases", "works perfectly") with no command or test to point at. Fix: name the source or the number when the document has it; otherwise report the gap and, where the sentence carries nothing else, delete it.
 
 **A5. Stale description.** Text that describes code, flags, files, or commands that no longer exist. Verify with Grep before reporting. Fix in rewrite mode only when the current behavior is visible in the source; otherwise report.
 
@@ -36,6 +36,16 @@ Severity: **A** makes the text wrong or exposes how it was produced; fix always.
 
 **B9. Announced candor and emphasis.** "To be clear", "to be honest", "frankly", "make no mistake", "the key insight is", "crucially". Fix: delete the frame, keep the statement.
 
+**B10. Indirection.** A verb wrapped in a frame: "is designed to parse" (parses), "aims to provide" (provides), "allows you to configure" (configures, or "set X in Y"), "provides the ability to", "is able to" (can), "is responsible for handling" (handles), "can be used to". Fix: the verb.
+
+**B11. Unobservable manner.** An adverb that claims quality and names no behavior: "handles errors gracefully", "properly validates input", "correctly manages state", "carefully checks", "thoroughly tested", "works seamlessly", "successfully connects". Fix: state what happens when the source shows it ("returns `Err(Timeout)` after 5 s", "rejects keys over 512 bytes"); otherwise delete the adverb. "Graceful shutdown" as the name of a defined procedure stays.
+
+**B12. Reader address.** Greeting, encouragement, or reassurance: "Welcome to", "Feel free to", "Don't hesitate", "Don't worry", "You'll love", "Happy coding", "Enjoy", "As you can see", "As you may know", "Note that", "Please note", "Keep in mind", "Remember that". Fix: delete the frame, keep the statement. Second person in instructions ("run", "set") is not a finding.
+
+**B13. Figures of speech.** "under the hood", "heavy lifting", "secret sauce", "sweet spot", "pain point", "low-hanging fruit", "silver bullet", "moving parts", "bread and butter", "the magic happens", "journey", "navigate" for anything but paths. Fix: the literal statement ("internally", "the parsing", "the cause of most reports").
+
+**B14. Intensifiers.** "very", "really", "extremely", "incredibly", "highly", "absolutely", "completely", "totally", "truly", "deeply". Fix: delete; if a degree matters, give the number.
+
 ## C. Structure and formatting
 
 **C1. Negative parallelism.** "It's not X, it's Y", "This isn't about X. It's about Y", "not just X but Y". Fix: state Y. Keep a literal correction of a real misreading ("it is not a timeout, it is a refused connection").
@@ -48,7 +58,7 @@ Severity: **A** makes the text wrong or exposes how it was produced; fix always.
 
 **C5. Inflated verbs and false agents.** "serves as", "acts as", "functions as", "boasts", "features" where "is" or "has" is meant; a document or module given intent ("this module strives to", "the code wants to"). Fix: "is", "has", or name the real actor.
 
-**C6. Emphasis formatting.** Bold scattered through prose, bold on every list lead-in, capitals for emphasis, emoji, decorative rules. Fix: remove the formatting. Keep bold on a defined term at first use and on warnings the reader must not miss.
+**C6. Emphasis formatting.** Bold scattered through prose, bold on every list lead-in, capitals for emphasis, exclamation marks, emoji (in headings, bullets, commit subjects, log lines), decorative rules. Fix: remove the formatting. Keep bold on a defined term at first use and on warnings the reader must not miss.
 
 **C7. List abuse.** An argument cut into bullets; bullets of bare noun phrases with no verb; every bullet in the form "**Label:** sentence"; a numbered list where order means nothing. Report in check mode. Convert to prose only when the user asked for restructuring. Steps, parameters, options, and comparisons stay lists.
 
@@ -64,13 +74,25 @@ Severity: **A** makes the text wrong or exposes how it was produced; fix always.
 
 ## Word lists
 
-**Flag each match** (replace with the plain word in parentheses, or delete):
+The lists are in [wordlist.tsv](wordlist.tsv), one extended regular expression per line, in three tiers. Run each line as a case-insensitive Grep on the target; do not rebuild the lists from memory.
 
-delve (look at), leverage as a verb (use), utilize (use), harness (use), seamless, robust, comprehensive, cutting-edge, state-of-the-art, best-in-class, world-class, game-changing, pivotal, crucial, vital, meticulous, holistic, synergy, paradigm, landscape as a metaphor, ecosystem as a metaphor, realm, tapestry, testament to (shows), underscores (shows), showcases (shows), streamline (simplify), empower (let), elevate (improve), unlock, unleash, foster, facilitate (allow), embark (start), commence (start), plethora, myriad (many), at its core, deep dive, best practices.
+- `always`: every match is a finding. Inflated vocabulary, subjective qualifiers, filler, marketing, chat residue, staging phrases, indirection frames. Fix: delete, or the plain word (leverage, utilize, harness: use; facilitate: allow; showcase, underscore: show; streamline: simplify; empower: let; commence, embark: start; myriad, plethora: many; "in order to": to; "due to the fact that": because).
+- `comment`: every match in a source comment is a finding (A3 and the code-comment rules). Not applied to Markdown.
+- `context`: a match is a candidate. It is a finding when the word is praise, emphasis, or a claim with no number, comparison, or mechanism in the sentence ("a clean API", "just run", "fast and secure", "handles it correctly"). It is not a finding in its literal or technical sense ("clean working tree", "the fix is in 1.2", "a fast path", "key" in a map). The `transition` and `vocabulary` rows of this tier count only at two or more in one paragraph.
 
-**Flag in clusters only** (two or more in one paragraph): significant, effective, efficient, innovative, sophisticated, powerful, flexible, scalable, dynamic, intuitive, essential, critical, various, overall, ensure, enhance, optimize, key as an adjective.
+Not findings in any tier: a term of art in its technical sense ("robust estimator", "critical section", "dynamic dispatch", "smart pointer", "graceful shutdown", "first-class function", "test harness", "ecosystem" naming the crates.io ecosystem); a claim that states its measure ("faster than X by 30% on Y"); any word inside code, a quotation, or an identifier; text that discusses the word itself.
 
-Not findings: a term of art in its technical sense ("robust estimator", "critical section", "key" in a map, "dynamic dispatch", "ecosystem" naming the crates.io ecosystem), any word inside code, a quotation, or an identifier.
+## README and project docs
+
+A README answers, in this order: what the thing is, how to install it, how to use it, what it requires, what it does not do. Check for:
+
+- **Opening.** The first sentence says what the project is and for what. A finding: a tagline, a slogan, a greeting, a mission statement, or a paragraph on why the problem matters before the reader knows what the project is.
+- **Feature lists of adjectives.** "Fast", "Secure", "Easy to use" as bullets, with or without emoji. Fix: the capability as a fact ("parses 1 GB in 2 s on X", "TLS 1.3 only"), or delete.
+- **Sales sections.** "Why <name>?", "Motivation", "Philosophy", "Vision" that argue instead of describe. Keep one where it states a design constraint the user must know; otherwise delete or reduce to that constraint.
+- **Empty scaffolding.** "Roadmap", "Contributing", "Acknowledgements", "FAQ", "Support" with no project-specific content; a table of contents for a short file; a wall of badges.
+- **Unverified instructions.** A command, flag, path, or option that does not exist in the repository. Verify with Grep before reporting (A5).
+- **Repetition.** The same install or usage steps in two places; a "Quick start" that repeats "Usage".
+- **Length.** Each section holds what a reader needs to act. A section that holds one sentence loses its heading. Background and history move to a separate document or go.
 
 ## Code comments
 
@@ -93,16 +115,25 @@ Keep, at any length the facts need:
 
 - The reason for a non-obvious choice, an invariant, a unit, a concurrency or ordering requirement, a protocol or API contract, a workaround and what it works around, a security or performance constraint, license text.
 
+## Strings and identifiers (report only)
+
+Never edited by this skill, since a test or a caller may depend on them. In check mode, when the target includes source files, report:
+
+- Error, log, and CLI help strings with emoji, exclamation marks, "Oops", "Successfully", "Please", or no statement of what failed and with which value.
+- Identifiers that carry praise or history: `improved_`, `enhanced_`, `better_`, `new_`, `old_`, `simple_`, `smart_`, `_v2`, `_new`, `_final`. A constructor named `new` is not a finding.
+
 ## Commit messages
 
 - Subject states the change in the imperative, without "This commit", emoji, or a trailing period.
 - Body states why and how it was verified. Not a file-by-file list of the diff.
 - No "various improvements", "minor fixes", "cleanup" as the whole message: name what changed.
+- No quality claim in place of the change: "improve robustness", "enhance error handling", "add proper validation", "comprehensive tests". Name the behavior: "reject keys over 512 bytes", "return `Timeout` after 5 s".
+- No generated-by line, no sign-off phrase, no summary of the conversation that produced the change.
 
 ## Do not flag
 
 - One instance of a cluster pattern.
-- Plain, dry, or formal prose with none of the patterns above. Dry is not a defect.
+- Plain, dry, or formal prose with none of the patterns above. Dry is the target register; do not add warmth, transitions, or variety to it.
 - Regular grammar and punctuation.
 - A necessary hedge, a real three-item list, a literal correction.
 - Text being quoted or discussed, including the examples in this file.

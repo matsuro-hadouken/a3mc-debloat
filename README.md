@@ -22,7 +22,7 @@ Run from the workspace root.
 |---|---|
 | `/a3mc-debloat:audit <scope>` | Reports what can go. Changes nothing. |
 | `/a3mc-debloat:apply <report> [IDs]` | Removes reported items in checked batches. Never commits. |
-| `/a3mc-debloat:prose [check\|rewrite] <target>` | Cleans comments, docs, and commit messages. |
+| `/a3mc-debloat:prose [check\|rewrite] <target>` | Reports or removes padding, praise, and filler in README, docs, comments, and commit messages. |
 
 Scope: a crate, a path, `workspace`, or `diff` (uncommitted changes).
 
@@ -59,7 +59,17 @@ The gate is the lint and test commands named in the project's `CLAUDE.md`; other
 
 ## Rules
 
-In Rust projects the plugin loads a short set of rules at session start: no unrequested scope, no single-use abstraction, no defensive leftovers, no change-narrating comments, no stray files. See `plugins/a3mc-debloat/rules/rules.md`.
+In Rust projects the plugin loads a set of rules at session start: no unrequested scope, no single-use abstraction, no defensive leftovers, no change-narrating comments, no stray files. See `plugins/a3mc-debloat/rules/rules.md`.
+
+The rules include a writing section for README, docs, comments, commit messages, and replies: facts only, no praise, marketing, or filler words, no emoji. Nothing is scanned automatically. Text is checked on demand:
+
+```
+/a3mc-debloat:prose check README.md
+/a3mc-debloat:prose check workspace
+/a3mc-debloat:prose check commits main..HEAD
+```
+
+Targets: a file, a directory, `docs`, `workspace`, `diff`, `commits <rev or range>`. `rewrite` in place of `check` edits the files. The word lists are in `plugins/a3mc-debloat/skills/prose/references/wordlist.tsv`. English only.
 
 ## Credits
 
